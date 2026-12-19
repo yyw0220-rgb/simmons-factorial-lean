@@ -1,0 +1,37 @@
+{
+  "passed": true,
+  "n_min": 4096,
+  "n_max": 1000000,
+  "rows_checked": 995905,
+  "inequalities_checked": 1991810,
+  "prime_count": 78498,
+  "condition": "floor(1400*n/1000) <= floor(log2(primorial(n))) < floor(1442*n/1000)",
+  "min_floor_log2_minus_lower_exponent": 35,
+  "lower_minimum_at_n": [
+    5380
+  ],
+  "min_upper_exponent_minus_floor_log2": 73,
+  "min_upper_exponent_minus_bit_length": 72,
+  "upper_minimum_at_n": [
+    4289,
+    4297
+  ],
+  "endpoints": [
+    {
+      "n": 4096,
+      "prime_count": 564,
+      "primorial_bit_length": 5811,
+      "floor_log2": 5810,
+      "lower_exponent": 5734,
+      "upper_exponent": 5906
+    },
+    {
+      "n": 1000000,
+      "prime_count": 78498,
+      "primorial_bit_length": 1440509,
+      "floor_log2": 1440508,
+      "lower_exponent": 1400000,
+      "upper_exponent": 1442000
+    }
+  ]
+}
