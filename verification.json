@@ -1,0 +1,24 @@
+{
+  "date_KST": "2026-12-19",
+  "version": "Lean (version 4.34.1, x86_64-unknown-linux-gnu, commit 5045d0056413266e57c625dcd7c365b10e377c52, Release)",
+  "upstream": 813,
+  "local": 40,
+  "checked_olean_files": 853,
+  "native_decide": 19,
+  "axioms_of_brocard_global": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "top_level": [
+    "Simmons.extended",
+    "Simmons.original",
+    "Simmons.no_high_power",
+    "Simmons.non_integral_ratio",
+    "Simmons.bounds"
+  ],
+  "proof_status": "Lean compiled with native decisions, not kernel-only",
+  "independent_check": "all three scripts passed",
+  "mathlib_cache": true,
+  "timestamp_proves_priority": false
+}

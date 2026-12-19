@@ -1,0 +1,98 @@
+@allCases : ∀ {n x k r : ℕ} {plus : Bool},
+  1 ≤ n →
+    2 ≤ x →
+      1 ≤ r →
+        2 * r ≤ k →
+          ((if plus = true then n.factorial = x ^ k + x ^ r else n.factorial + x ^ r = x ^ k) ↔
+            n = 2 ∧ x = 2 ∧ k = 2 ∧ r = 1 ∧ plus = false ∨
+              n = 3 ∧ x = 3 ∧ k = 2 ∧ r = 1 ∧ plus = false ∨
+                n = 3 ∧ x = 2 ∧ k = 3 ∧ r = 1 ∧ plus = false ∨
+                  n = 4 ∧ x = 3 ∧ k = 3 ∧ r = 1 ∧ plus = false ∨
+                    n = 5 ∧ x = 5 ∧ k = 3 ∧ r = 1 ∧ plus = false ∨
+                      n = 6 ∧ x = 9 ∧ k = 3 ∧ r = 1 ∧ plus = false ∨
+                        n = 3 ∧ x = 2 ∧ k = 2 ∧ r = 1 ∧ plus = true ∨
+                          n = 5 ∧ x = 2 ∧ k = 7 ∧ r = 3 ∧ plus = false ∨ n = 6 ∧ x = 3 ∧ k = 6 ∧ r = 2 ∧ plus = false)
+@simmonsCases : ∀ {n x k : ℕ},
+  1 ≤ n →
+    1 ≤ x →
+      1 ≤ k →
+        (n.factorial + x = x ^ k ↔
+          n = 2 ∧ x = 2 ∧ k = 2 ∨
+            n = 3 ∧ x = 3 ∧ k = 2 ∨
+              n = 3 ∧ x = 2 ∧ k = 3 ∨ n = 4 ∧ x = 3 ∧ k = 3 ∨ n = 5 ∧ x = 5 ∧ k = 3 ∨ n = 6 ∧ x = 9 ∧ k = 3)
+@positiveSign : ∀ {n x k r : ℕ},
+  1 ≤ n → 2 ≤ x → 1 ≤ r → 2 * r ≤ k → (n.factorial = x ^ k + x ^ r ↔ n = 3 ∧ x = 2 ∧ k = 2 ∧ r = 1)
+'ReaderCheck.allCases' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound,
+ Simmons.part00._native.native_decide.ax_1_1,
+ Simmons.part01._native.native_decide.ax_1_1,
+ Simmons.part02._native.native_decide.ax_1_1,
+ Simmons.part03._native.native_decide.ax_1_1,
+ Simmons.part04._native.native_decide.ax_1_1,
+ Simmons.part05._native.native_decide.ax_1_1,
+ Simmons.part06._native.native_decide.ax_1_1,
+ Simmons.part07._native.native_decide.ax_1_1,
+ Simmons.part08._native.native_decide.ax_1_1,
+ Simmons.part09._native.native_decide.ax_1_1,
+ Simmons.part10._native.native_decide.ax_1_1,
+ Simmons.part11._native.native_decide.ax_1_1,
+ Simmons.part12._native.native_decide.ax_1_1,
+ Simmons.part13._native.native_decide.ax_1_1,
+ Simmons.part14._native.native_decide.ax_1_1,
+ Simmons.part15._native.native_decide.ax_1_1,
+ Simmons.part16._native.native_decide.ax_1_1,
+ Simmons.part17._native.native_decide.ax_1_1,
+ Simmons.primLoop_verified._native.native_decide.ax_1_1✝]
+'ReaderCheck.simmonsCases' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound,
+ Simmons.part00._native.native_decide.ax_1_1,
+ Simmons.part01._native.native_decide.ax_1_1,
+ Simmons.part02._native.native_decide.ax_1_1,
+ Simmons.part03._native.native_decide.ax_1_1,
+ Simmons.part04._native.native_decide.ax_1_1,
+ Simmons.part05._native.native_decide.ax_1_1,
+ Simmons.part06._native.native_decide.ax_1_1,
+ Simmons.part07._native.native_decide.ax_1_1,
+ Simmons.part08._native.native_decide.ax_1_1,
+ Simmons.part09._native.native_decide.ax_1_1,
+ Simmons.part10._native.native_decide.ax_1_1,
+ Simmons.part11._native.native_decide.ax_1_1,
+ Simmons.part12._native.native_decide.ax_1_1,
+ Simmons.part13._native.native_decide.ax_1_1,
+ Simmons.part14._native.native_decide.ax_1_1,
+ Simmons.part15._native.native_decide.ax_1_1,
+ Simmons.part16._native.native_decide.ax_1_1,
+ Simmons.part17._native.native_decide.ax_1_1,
+ Simmons.primLoop_verified._native.native_decide.ax_1_1✝]
+'ReaderCheck.positiveSign' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound,
+ Simmons.part00._native.native_decide.ax_1_1,
+ Simmons.part01._native.native_decide.ax_1_1,
+ Simmons.part02._native.native_decide.ax_1_1,
+ Simmons.part03._native.native_decide.ax_1_1,
+ Simmons.part04._native.native_decide.ax_1_1,
+ Simmons.part05._native.native_decide.ax_1_1,
+ Simmons.part06._native.native_decide.ax_1_1,
+ Simmons.part07._native.native_decide.ax_1_1,
+ Simmons.part08._native.native_decide.ax_1_1,
+ Simmons.part09._native.native_decide.ax_1_1,
+ Simmons.part10._native.native_decide.ax_1_1,
+ Simmons.part11._native.native_decide.ax_1_1,
+ Simmons.part12._native.native_decide.ax_1_1,
+ Simmons.part13._native.native_decide.ax_1_1,
+ Simmons.part14._native.native_decide.ax_1_1,
+ Simmons.part15._native.native_decide.ax_1_1,
+ Simmons.part16._native.native_decide.ax_1_1,
+ Simmons.part17._native.native_decide.ax_1_1,
+ Simmons.primLoop_verified._native.native_decide.ax_1_1✝]
+'ReaderCheck.boundaryExample' depends on axioms: [propext]
+'brocard_global' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Simmons.small128' depends on axioms: [propext, Quot.sound]
+'Simmons.block_sound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Simmons.cutoff_sharp' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound,
+ Simmons.primLoop_verified._native.native_decide.ax_1_1✝]

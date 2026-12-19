@@ -1,0 +1,134 @@
+def Simmons.Eqn : ℕ → ℕ → ℕ → ℕ → Bool → Prop :=
+fun n x k r plus => if plus = true then n.factorial = x ^ k + x ^ r else n.factorial + x ^ r = x ^ k
+def Simmons.Nine : ℕ → ℕ → ℕ → ℕ → Bool → Prop :=
+fun n x k r plus =>
+  n = 2 ∧ x = 2 ∧ k = 2 ∧ r = 1 ∧ plus = false ∨
+    n = 3 ∧ x = 3 ∧ k = 2 ∧ r = 1 ∧ plus = false ∨
+      n = 3 ∧ x = 2 ∧ k = 3 ∧ r = 1 ∧ plus = false ∨
+        n = 4 ∧ x = 3 ∧ k = 3 ∧ r = 1 ∧ plus = false ∨
+          n = 5 ∧ x = 5 ∧ k = 3 ∧ r = 1 ∧ plus = false ∨
+            n = 6 ∧ x = 9 ∧ k = 3 ∧ r = 1 ∧ plus = false ∨
+              n = 3 ∧ x = 2 ∧ k = 2 ∧ r = 1 ∧ plus = true ∨
+                n = 5 ∧ x = 2 ∧ k = 7 ∧ r = 3 ∧ plus = false ∨ n = 6 ∧ x = 3 ∧ k = 6 ∧ r = 2 ∧ plus = false
+def Simmons.Six : ℕ → ℕ → ℕ → Prop :=
+fun n x k =>
+  n = 2 ∧ x = 2 ∧ k = 2 ∨
+    n = 3 ∧ x = 3 ∧ k = 2 ∨
+      n = 3 ∧ x = 2 ∧ k = 3 ∨ n = 4 ∧ x = 3 ∧ k = 3 ∨ n = 5 ∧ x = 5 ∧ k = 3 ∨ n = 6 ∧ x = 9 ∧ k = 3
+@extended : ∀ {n x k r : ℕ} {plus : Bool}, 1 ≤ n → 2 ≤ x → 1 ≤ r → 2 * r ≤ k → (Eqn n x k r plus ↔ Nine n x k r plus)
+@original : ∀ {n x k : ℕ}, 1 ≤ n → 1 ≤ x → 1 ≤ k → (n.factorial + x = x ^ k ↔ Six n x k)
+@no_high_power : ∀ {n x k : ℕ}, 1 ≤ n → 1 ≤ x → 4 ≤ k → n.factorial + x ≠ x ^ k
+@non_integral_ratio : ∀ {n x k r : ℕ} {plus : Bool},
+  1 ≤ n → 2 ≤ x → 1 ≤ r → 2 * r ≤ k → (Eqn n x k r plus ∧ ¬r ∣ k ↔ n = 5 ∧ x = 2 ∧ k = 7 ∧ r = 3 ∧ plus = false)
+@bounds : ∀ {n x k r : ℕ} {plus : Bool},
+  1 ≤ n → 2 ≤ x → 1 ≤ r → 2 * r ≤ k → Eqn n x k r plus → n ≤ 6 ∧ x ≤ 9 ∧ k ≤ 7 ∧ r ≤ 3
+'Simmons.extended' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound,
+ part00._native.native_decide.ax_1_1,
+ part01._native.native_decide.ax_1_1,
+ part02._native.native_decide.ax_1_1,
+ part03._native.native_decide.ax_1_1,
+ part04._native.native_decide.ax_1_1,
+ part05._native.native_decide.ax_1_1,
+ part06._native.native_decide.ax_1_1,
+ part07._native.native_decide.ax_1_1,
+ part08._native.native_decide.ax_1_1,
+ part09._native.native_decide.ax_1_1,
+ part10._native.native_decide.ax_1_1,
+ part11._native.native_decide.ax_1_1,
+ part12._native.native_decide.ax_1_1,
+ part13._native.native_decide.ax_1_1,
+ part14._native.native_decide.ax_1_1,
+ part15._native.native_decide.ax_1_1,
+ part16._native.native_decide.ax_1_1,
+ part17._native.native_decide.ax_1_1,
+ Simmons.primLoop_verified._native.native_decide.ax_1_1✝]
+'Simmons.original' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound,
+ part00._native.native_decide.ax_1_1,
+ part01._native.native_decide.ax_1_1,
+ part02._native.native_decide.ax_1_1,
+ part03._native.native_decide.ax_1_1,
+ part04._native.native_decide.ax_1_1,
+ part05._native.native_decide.ax_1_1,
+ part06._native.native_decide.ax_1_1,
+ part07._native.native_decide.ax_1_1,
+ part08._native.native_decide.ax_1_1,
+ part09._native.native_decide.ax_1_1,
+ part10._native.native_decide.ax_1_1,
+ part11._native.native_decide.ax_1_1,
+ part12._native.native_decide.ax_1_1,
+ part13._native.native_decide.ax_1_1,
+ part14._native.native_decide.ax_1_1,
+ part15._native.native_decide.ax_1_1,
+ part16._native.native_decide.ax_1_1,
+ part17._native.native_decide.ax_1_1,
+ Simmons.primLoop_verified._native.native_decide.ax_1_1✝]
+'Simmons.no_high_power' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound,
+ part00._native.native_decide.ax_1_1,
+ part01._native.native_decide.ax_1_1,
+ part02._native.native_decide.ax_1_1,
+ part03._native.native_decide.ax_1_1,
+ part04._native.native_decide.ax_1_1,
+ part05._native.native_decide.ax_1_1,
+ part06._native.native_decide.ax_1_1,
+ part07._native.native_decide.ax_1_1,
+ part08._native.native_decide.ax_1_1,
+ part09._native.native_decide.ax_1_1,
+ part10._native.native_decide.ax_1_1,
+ part11._native.native_decide.ax_1_1,
+ part12._native.native_decide.ax_1_1,
+ part13._native.native_decide.ax_1_1,
+ part14._native.native_decide.ax_1_1,
+ part15._native.native_decide.ax_1_1,
+ part16._native.native_decide.ax_1_1,
+ part17._native.native_decide.ax_1_1,
+ Simmons.primLoop_verified._native.native_decide.ax_1_1✝]
+'Simmons.non_integral_ratio' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound,
+ part00._native.native_decide.ax_1_1,
+ part01._native.native_decide.ax_1_1,
+ part02._native.native_decide.ax_1_1,
+ part03._native.native_decide.ax_1_1,
+ part04._native.native_decide.ax_1_1,
+ part05._native.native_decide.ax_1_1,
+ part06._native.native_decide.ax_1_1,
+ part07._native.native_decide.ax_1_1,
+ part08._native.native_decide.ax_1_1,
+ part09._native.native_decide.ax_1_1,
+ part10._native.native_decide.ax_1_1,
+ part11._native.native_decide.ax_1_1,
+ part12._native.native_decide.ax_1_1,
+ part13._native.native_decide.ax_1_1,
+ part14._native.native_decide.ax_1_1,
+ part15._native.native_decide.ax_1_1,
+ part16._native.native_decide.ax_1_1,
+ part17._native.native_decide.ax_1_1,
+ Simmons.primLoop_verified._native.native_decide.ax_1_1✝]
+'Simmons.bounds' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound,
+ part00._native.native_decide.ax_1_1,
+ part01._native.native_decide.ax_1_1,
+ part02._native.native_decide.ax_1_1,
+ part03._native.native_decide.ax_1_1,
+ part04._native.native_decide.ax_1_1,
+ part05._native.native_decide.ax_1_1,
+ part06._native.native_decide.ax_1_1,
+ part07._native.native_decide.ax_1_1,
+ part08._native.native_decide.ax_1_1,
+ part09._native.native_decide.ax_1_1,
+ part10._native.native_decide.ax_1_1,
+ part11._native.native_decide.ax_1_1,
+ part12._native.native_decide.ax_1_1,
+ part13._native.native_decide.ax_1_1,
+ part14._native.native_decide.ax_1_1,
+ part15._native.native_decide.ax_1_1,
+ part16._native.native_decide.ax_1_1,
+ part17._native.native_decide.ax_1_1,
+ Simmons.primLoop_verified._native.native_decide.ax_1_1✝]
